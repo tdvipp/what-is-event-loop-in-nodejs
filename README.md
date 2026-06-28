@@ -4,6 +4,7 @@
 Allows Node.js to perform non-blocking I/O operations by offloading operations to the system kernel whenever possible.
 
 # How does it work?
+```
    ┌───────────────────────────┐
    │           timers          │
    └─────────────┬─────────────┘
@@ -27,6 +28,7 @@ Allows Node.js to perform non-blocking I/O operations by offloading operations t
 │  ┌─────────────┴─────────────┐
 └──┤           timers          │
    └───────────────────────────┘
+```
 Each phase have it own callbacks queue, V8 check queue and stack, and execute until queue is exhausted or reach a number of tasks or reach time thresholds.
 
 Timers - responsible for callback by setTimeout() and setInterval()
